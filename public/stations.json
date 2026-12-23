@@ -1,0 +1,134 @@
+
+{
+    "stations": [
+      {
+        "name": "BRAINSTORM",
+        "ident": "BTM",
+        "frequency": "109.100",
+        "dme": true,
+        "x": 24522,
+        "y": -20268
+      },
+      {
+        "name": "ORANGE",
+        "ident": "ORG",
+        "frequency": "108.400",
+        "dme": true,
+        "x": 18805,
+        "y": -15285
+      },
+      {
+        "name": "PERTH",
+        "ident": "PER",
+        "frequency": "115.430",
+        "dme": true,
+        "x": 16819,
+        "y": -21311
+      },
+      {
+        "name": "IZOLIRANI",
+        "ident": "IZO",
+        "frequency": "114.800",
+        "dme": true,
+        "x": 45437,
+        "y": 3809
+      },
+      {
+        "name": "AL NAJAF",
+        "ident": "NJF",
+        "frequency": "114.700",
+        "dme": true,
+        "x": 46257,
+        "y": -74
+      },
+      {
+        "name": "RAF SCAMPTON",
+        "ident": "HOT",
+        "frequency": null,
+        "dme": true,
+        "x": 36834,
+        "y": -4525
+      },
+      {
+        "name": "DIRECTOR",
+        "ident": "DIR",
+        "frequency": "115.100",
+        "dme": true,
+        "x": 13240,
+        "y": 44706
+      },
+      {
+        "name": "MCCONNELL",
+        "ident": "MCL",
+        "frequency": "113.800",
+        "dme": true,
+        "x": 23754,
+        "y": 39773
+      },
+      {
+        "name": "LARNACA",
+        "ident": "LCK",
+        "frequency": "112.800",
+        "dme": true,
+        "x": 21748,
+        "y": 31722
+      },
+      {
+        "name": "PAPHOS",
+        "ident": "PFO",
+        "frequency": "117.900",
+        "dme": true,
+        "x": 30866,
+        "y": 35375
+      },
+      {
+        "name": "VONARX",
+        "ident": "VOX",
+        "frequency": "115.100",
+        "dme": true,
+        "x": 13570,
+        "y": -4683
+      },
+      {
+        "name": "ROMENS",
+        "ident": "ROM",
+        "frequency": "118.100",
+        "dme": true,
+        "x": 10308,
+        "y": -12262
+      },
+      {
+        "name": "RESURGE",
+        "ident": "RES",
+        "frequency": "117.400",
+        "dme": true,
+        "x": -1664,
+        "y": -4112
+      },
+      {
+        "name": "GRINDAVIK",
+        "ident:": "GVK",
+        "frequency": "112.800",
+        "dme": true,
+        "x": 41521,
+        "y": -1315
+      },
+      {
+        "name": "SAUTHEMPTONA",
+        "ident": "SAU",
+        "frequency": "115.350",
+        "dme": true,
+        "x": -45575,
+        "y": 27232
+      },
+      {
+        "name": "TOKYO",
+        "ident": "HME",
+        "frequency": "112.200",
+        "dme": true,
+        "x": -7387,
+        "y": -32494
+      }
+    ]
+  }
+  

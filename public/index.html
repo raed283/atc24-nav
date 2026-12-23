@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATC24 NAV</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <h1>ATC24 NAV</h1>
+        <p>Aircraft Navigation & Flight Instruments</p>
+    </div>
+    <div id="connectionStatus" class="status disconnected">
+        DISCONNECTED
+    </div>
+</header>
+
+<main>
+    <section class="aircraft-panel panel">
+        <h2>AIRCRAFT SELECTION</h2>
+
+        <div class="aircraft-controls">
+            <input id="aircraftSearch" type="text"
+                   placeholder="Callsign or Roblox username"
+                   autocomplete="off">
+            <button id="selectAircraft">SELECT</button>
+        </div>
+
+        <div id="aircraftList" class="aircraft-list"></div>
+
+        <div class="aircraft-data">
+            <div><span>CALLSIGN</span><strong id="callsign">---</strong></div>
+            <div><span>PILOT</span><strong id="pilotName">---</strong></div>
+            <div><span>AIRCRAFT</span><strong id="aircraftType">---</strong></div>
+            <div><span>HEADING</span><strong id="aircraftHeading">---</strong></div>
+            <div><span>ALTITUDE</span><strong id="aircraftAltitude">---</strong></div>
+            <div><span>SPEED</span><strong id="aircraftSpeed">---</strong></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>PRIMARY FLIGHT INSTRUMENTS</h2>
+
+        <div class="instrument-grid">
+
+            <article class="instrument">
+                <h3>HEADING INDICATOR</h3>
+                <svg viewBox="0 0 220 220">
+                    <circle class="gauge-face" cx="110" cy="110" r="100"/>
+                    <g id="headingCard"></g>
+                    <path d="M110 9 L103 26 L117 26 Z" class="aircraft-marker"/>
+                    <circle cx="110" cy="110" r="5" class="gauge-hub"/>
+                </svg>
+                <div class="digital-value" id="headingValue">000°</div>
+            </article>
+
+            <article class="instrument">
+                <h3>AIRSPEED INDICATOR</h3>
+                <svg viewBox="0 0 220 220">
+                    <circle class="gauge-face" cx="110" cy="110" r="100"/>
+                    <g id="airspeedTicks"></g>
+                    <text x="110" y="78" class="gauge-unit">KNOTS</text>
+                    <path id="airspeedNeedle" d="M110 110 L110 35" class="gauge-needle"/>
+                    <circle cx="110" cy="110" r="7" class="gauge-hub"/>
+                </svg>
+                <div class="digital-value" id="airspeedValue">---</div>
+            </article>
+
+            <article class="instrument">
+                <h3>ALTIMETER</h3>
+                <svg viewBox="0 0 220 220">
+                    <circle class="gauge-face" cx="110" cy="110" r="100"/>
+                    <g id="altimeterTicks"></g>
+                    <text x="110" y="77" class="gauge-unit">FEET</text>
+                    <path id="altimeterNeedle" d="M110 110 L110 36" class="gauge-needle"/>
+                    <circle cx="110" cy="110" r="7" class="gauge-hub"/>
+                </svg>
+                <div class="digital-value" id="altitudeValue">---</div>
+                <div class="setting-row">
+                    <label for="qnhInput">QNH</label>
+                    <input id="qnhInput" type="number"
+                           min="800" max="1100" step="0.1"
+                           value="1013.2">
+                    <span>hPa</span>
+                </div>
+            </article>
+
+            <article class="instrument">
+                <h3>VERTICAL SPEED</h3>
+                <svg viewBox="0 0 220 220">
+                    <circle class="gauge-face" cx="110" cy="110" r="100"/>
+                    <g id="vsTicks"></g>
+                    <text x="110" y="78" class="gauge-unit">FPM</text>
+                    <path id="vsNeedle" d="M110 110 L110 37" class="gauge-needle"/>
+                    <circle cx="110" cy="110" r="7" class="gauge-hub"/>
+                </svg>
+                <div class="digital-value" id="vsValue">0</div>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>RADIO NAVIGATION</h2>
+
+        <div class="instrument-grid">
+
+            <article class="instrument">
+                <h3>VOR CDI</h3>
+                <svg viewBox="0 0 220 220">
+                    <circle class="gauge-face" cx="110" cy="110" r="100"/>
+                    <g id="cdiTicks"></g>
+                    <path d="M110 25 L110 195" class="cdi-center"/>
+                    <path id="cdiNeedle" d="M110 38 L110 182" class="cdi-needle"/>
+                    <circle cx="110" cy="110" r="7" class="gauge-hub"/>
+                    <text x="110" y="17" class="gauge-label">N</text>
+                    <text x="110" y="211" class="gauge-label">S</text>
+                </svg>
+
+                <div class="digital-value" id="toFrom">OFF</div>
+                <div class="setting-row">
+                    <label for="obsInput">OBS</label>
+                    <input id="obsInput" type="number"
+                           min="0" max="359" value="0">
+                    <span>°</span>
+                </div>
+                <div class="instrument-readout">
+                    <span>STATION</span>
+                    <strong id="vorIdent">---</strong>
+                </div>
+                <div class="instrument-readout">
+                    <span>RADIAL</span>
+                    <strong id="vorRadial">---</strong>
+                </div>
+            </article>
+
+            <article class="instrument">
+                <h3>DME</h3>
+                <svg viewBox="0 0 220 220">
+                    <circle class="gauge-face" cx="110" cy="110" r="100"/>
+                    <circle cx="110" cy="110" r="78" class="dme-inner"/>
+                    <text x="110" y="72" class="gauge-unit">DISTANCE</text>
+                    <text id="dmeDistance" x="110" y="115" class="dme-reading">---</text>
+                    <text x="110" y="137" class="gauge-unit">NAUTICAL MILES</text>
+                    <path d="M110 153 L110 170" class="dme-marker"/>
+                </svg>
+                <div class="instrument-readout">
+                    <span>GROUND SPEED</span>
+                    <strong id="dmeSpeed">---</strong>
+                </div>
+                <div class="instrument-readout">
+                    <span>TIME TO STATION</span>
+                    <strong id="dmeTime">---</strong>
+                </div>
+                <div class="instrument-readout">
+                    <span>STATION</span>
+                    <strong id="dmeIdent">---</strong>
+                </div>
+            </article>
+
+            <article class="instrument">
+                <h3>RADIO MAGNETIC INDICATOR</h3>
+                <svg viewBox="0 0 220 220">
+                    <circle class="gauge-face" cx="110" cy="110" r="100"/>
+                    <g id="rmiCompass"></g>
+                    <g id="rmiPointer">
+                        <path d="M110 110 L110 28 L103 45 L110 38 L117 45 Z"
+                              class="rmi-pointer"/>
+                        <path d="M110 110 L110 190" class="rmi-tail"/>
+                    </g>
+                    <circle cx="110" cy="110" r="7" class="gauge-hub"/>
+                </svg>
+                <div class="digital-value" id="rmiBearing">---</div>
+                <div class="instrument-readout">
+                    <span>VOR</span>
+                    <strong id="rmiIdent">---</strong>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>HORIZONTAL SITUATION INDICATOR</h2>
+
+        <div class="hsi-layout">
+            <article class="instrument hsi-instrument">
+                <svg viewBox="0 0 300 300">
+                    <circle class="gauge-face" cx="150" cy="150" r="140"/>
+                    <g id="hsiCard"></g>
+                    <g id="hsiCourse">
+                        <path d="M150 35 L150 265" class="hsi-course-line"/>
+                        <path d="M140 45 L150 30 L160 45"
+                              class="hsi-course-arrow"/>
+                    </g>
+                    <g id="hsiCdi">
+                        <path d="M150 65 L150 235" class="hsi-cdi"/>
+                    </g>
+                    <path d="M150 15 L140 37 L160 37 Z" class="aircraft-marker"/>
+                    <circle cx="150" cy="150" r="8" class="gauge-hub"/>
+                    <text id="hsiHeading" x="150" y="285"
+                          class="gauge-small">HDG 000°</text>
+                </svg>
+            </article>
+
+            <div class="hsi-information">
+                <div class="instrument-readout">
+                    <span>SELECTED COURSE</span>
+                    <strong id="hsiCourseValue">000°</strong>
+                </div>
+                <div class="instrument-readout">
+                    <span>VOR</span>
+                    <strong id="hsiIdent">---</strong>
+                </div>
+                <div class="instrument-readout">
+                    <span>TO/FROM</span>
+                    <strong id="hsiToFrom">OFF</strong>
+                </div>
+                <label for="hsiObsInput">COURSE SELECTOR</label>
+                <input id="hsiObsInput" type="number"
+                       min="0" max="359" value="0">
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>NAVIGATION STATIONS</h2>
+
+        <div class="station-controls">
+            <div>
+                <label for="vorStationSelect">VOR STATION</label>
+                <select id="vorStationSelect">
+                    <option value="">SELECT VOR</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="vorFrequency">VOR FREQUENCY (MHz)</label>
+                <input id="vorFrequency" type="number"
+                       step="0.001" placeholder="109.100">
+                <button id="tuneVor">TUNE VOR</button>
+            </div>
+
+            <div>
+                <label for="dmeStation">DME STATION</label>
+                <select id="dmeStation">
+                    <option value="">SELECT DME</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="instrument-readout">
+            <span>VOR STATION</span>
+            <strong id="vorStationName">NOT TUNED</strong>
+        </div>
+    </section>
+
+    <footer class="panel footer">
+        <span>X: <strong id="positionX">---</strong></span>
+        <span>Y: <strong id="positionY">---</strong></span>
+        <span>LAST UPDATE: <strong id="lastUpdate">---</strong></span>
+    </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
