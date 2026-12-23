@@ -173,6 +173,18 @@ function initializeInstruments() {
 
     $("tuneVor").addEventListener("click", tuneVor);
 
+    $("vorStationSelect").addEventListener("change", () => {
+        const ident = $("vorStationSelect").value;
+    
+        const station = stations.find(
+            item => item.ident === ident
+        );
+    
+        if (station) {
+            selectVorStation(station);
+        }
+    });
+
     $("selectAircraft").addEventListener("click", selectAircraftFromInput);
 
     $("aircraftSearch").addEventListener("keydown", event => {
@@ -207,11 +219,31 @@ function loadStations() {
                 ? result.stations
                 : [];
 
+            populateVorStations();
             populateDmeStations();
         })
         .catch(error => {
             console.error("Station loading error:", error);
         });
+}
+
+function populateVorStations() {
+    const select = $("vorStationSelect");
+
+    select.innerHTML = '<option value="">SELECT VOR</option>';
+
+    for (const station of stations) {
+        if (station.frequency === null ||
+            station.frequency === undefined) continue;
+
+        const option = document.createElement("option");
+
+        option.value = station.ident;
+        option.textContent =
+            `${station.name} (${station.ident}) - ${station.frequency} MHz`;
+
+        select.appendChild(option);
+    }
 }
 
 function populateDmeStations() {
@@ -231,6 +263,25 @@ function populateDmeStations() {
     }
 }
 
+function selectVorStation(station) {
+    vorStation = station;
+
+    $("vorStationSelect").value = station.ident;
+    $("vorFrequency").value = station.frequency;
+
+    $("vorIdent").textContent = station.ident;
+    $("vorStationName").textContent = station.name;
+
+    if (station.dme) {
+        dmeStation = station;
+        $("dmeStation").value = station.ident;
+        resetDme();
+    }
+
+    updateNavigation();
+    updateDme();
+}
+
 function tuneVor() {
     const frequency = Number($("vorFrequency").value);
 
@@ -245,21 +296,11 @@ function tuneVor() {
     if (!station) {
         $("vorIdent").textContent = "NO STATION";
         $("vorStationName").textContent = "FREQUENCY NOT FOUND";
+        $("vorStationSelect").value = "";
         return;
     }
 
-    vorStation = station;
-
-    $("vorIdent").textContent = station.ident;
-    $("vorStationName").textContent = station.name;
-
-    if (station.dme) {
-        dmeStation = station;
-        $("dmeStation").value = station.ident;
-        resetDme();
-    }
-
-    updateNavigation();
+    selectVorStation(station);
 }
 
 function selectAircraftFromInput() {
@@ -718,7 +759,7 @@ function updateDme() {
 
         if (elapsedHours > 0) {
             const calculatedSpeed =
-                Math.abs(distanceNm - previousDmeDistance) / elapsedHours;
+                (distanceNm - previousDmeDistance) / elapsedHours;
 
             if (calculatedSpeed < 1500) {
                 dmeSpeed = calculatedSpeed;

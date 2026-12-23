@@ -80,6 +80,54 @@
         "dme": true,
         "x": 30866,
         "y": 35375
+      },
+      {
+        "name": "VONARX",
+        "ident": "VOX",
+        "frequency": "115.100",
+        "dme": true,
+        "x": 13570,
+        "y": -4683
+      },
+      {
+        "name": "ROMENS",
+        "ident": "ROM",
+        "frequency": "118.100",
+        "dme": true,
+        "x": 10308,
+        "y": -12262
+      },
+      {
+        "name": "RESURGE",
+        "ident": "RES",
+        "frequency": "117.400",
+        "dme": true,
+        "x": -1664,
+        "y": -4112
+      },
+      {
+        "name": "GRINDAVIK",
+        "ident:": "GVK",
+        "frequency": "112.800",
+        "dme": true,
+        "x": 41521,
+        "y": -1315
+      },
+      {
+        "name": "SAUTHEMPTONA",
+        "ident": "SAU",
+        "frequency": "115.350",
+        "dme": true,
+        "x": -45575,
+        "y": 27232
+      },
+      {
+        "name": "TOKYO",
+        "ident": "HME",
+        "frequency": "112.200",
+        "dme": true,
+        "x": -7387,
+        "y": -32494
       }
     ]
   }
