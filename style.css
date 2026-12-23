@@ -1,0 +1,422 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0d1013;
+    color: #e8edf0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.topbar {
+    background: #171c21;
+    border-bottom: 1px solid #343c43;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.topbar p {
+    margin: 5px 0 0;
+    color: #89959d;
+    font-size: 12px;
+}
+
+.status {
+    padding: 8px 13px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.connected {
+    background: #153d2a;
+    color: #65e99b;
+}
+
+.disconnected {
+    background: #481e22;
+    color: #ff7e85;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 20px;
+}
+
+.panel {
+    background: #171c21;
+    border: 1px solid #343c43;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.panel h2 {
+    margin: 0 0 20px;
+    color: #aab6bf;
+    font-size: 13px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #343c43;
+    padding-bottom: 12px;
+}
+
+.aircraft-controls,
+.station-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+}
+
+input,
+select,
+button {
+    background: #090d10;
+    border: 1px solid #46515a;
+    border-radius: 5px;
+    color: #e8edf0;
+    padding: 10px;
+    font: inherit;
+}
+
+input:focus,
+select:focus {
+    outline: 1px solid #d5a94e;
+    border-color: #d5a94e;
+}
+
+button {
+    background: #283944;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #385363;
+}
+
+#aircraftSearch {
+    flex: 1;
+    min-width: 180px;
+}
+
+.aircraft-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.aircraft-option {
+    background: #202930;
+    border: 1px solid #46515a;
+    border-radius: 5px;
+    padding: 7px 10px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.aircraft-option:hover {
+    border-color: #d5a94e;
+}
+
+.aircraft-option.active {
+    background: #344b3c;
+    border-color: #65b989;
+}
+
+.aircraft-data {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.aircraft-data div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.aircraft-data span,
+.instrument-readout span {
+    color: #85929b;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.aircraft-data strong {
+    font-size: 14px;
+}
+
+.instrument-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 16px;
+}
+
+.instrument {
+    min-width: 0;
+    padding: 14px;
+    background: #101519;
+    border: 1px solid #343e45;
+    border-radius: 9px;
+    text-align: center;
+}
+
+.instrument h3 {
+    margin: 2px 0 12px;
+    color: #b7c1c8;
+    font-size: 11px;
+    letter-spacing: 1.3px;
+}
+
+.instrument svg {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    margin: auto;
+}
+
+.gauge-face {
+    fill: #080b0d;
+    stroke: #7c858c;
+    stroke-width: 3;
+}
+
+.gauge-tick {
+    stroke: #d9dfe2;
+    stroke-width: 2;
+}
+
+.gauge-label {
+    fill: #f1f1f1;
+    font-size: 11px;
+    text-anchor: middle;
+}
+
+.gauge-unit {
+    fill: #aab4ba;
+    font-size: 10px;
+    text-anchor: middle;
+}
+
+.gauge-small {
+    fill: #d0d7dc;
+    font-size: 11px;
+    text-anchor: middle;
+}
+
+.gauge-needle {
+    fill: none;
+    stroke: #eeeeee;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.gauge-hub {
+    fill: #e7e7e7;
+    stroke: #51585e;
+    stroke-width: 2;
+}
+
+.aircraft-marker {
+    fill: #e3b44e;
+    stroke: #151515;
+    stroke-width: 1;
+}
+
+.digital-value {
+    margin-top: 8px;
+    color: #f0f1ef;
+    font-size: 21px;
+    font-weight: bold;
+    font-family: monospace;
+}
+
+.setting-row {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    color: #aab4ba;
+    font-size: 11px;
+}
+
+.setting-row input {
+    width: 85px;
+    padding: 7px;
+    text-align: center;
+}
+
+.instrument-readout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 3px;
+    border-top: 1px solid #252e34;
+    text-align: left;
+}
+
+.instrument-readout strong {
+    color: #f0f1ef;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.cdi-center {
+    stroke: #68747c;
+    stroke-width: 1;
+    stroke-dasharray: 4 5;
+}
+
+.cdi-needle {
+    fill: none;
+    stroke: #e6b94e;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.dme-inner {
+    fill: #080b0d;
+    stroke: #555f67;
+    stroke-width: 2;
+}
+
+.dme-reading {
+    fill: #e6e9eb;
+    font-size: 27px;
+    font-family: monospace;
+    text-anchor: middle;
+}
+
+.dme-marker {
+    stroke: #e6b94e;
+    stroke-width: 3;
+}
+
+.rmi-pointer {
+    fill: #e6b94e;
+    stroke: #161616;
+    stroke-width: 1;
+}
+
+.rmi-tail {
+    stroke: #e6b94e;
+    stroke-width: 3;
+}
+
+.hsi-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+.hsi-instrument {
+    flex: 1;
+    min-width: 250px;
+    max-width: 400px;
+}
+
+.hsi-instrument svg {
+    max-width: 350px;
+}
+
+.hsi-course-line {
+    stroke: #eeeeee;
+    stroke-width: 3;
+}
+
+.hsi-course-arrow {
+    fill: none;
+    stroke: #eeeeee;
+    stroke-width: 3;
+}
+
+.hsi-cdi {
+    stroke: #e6b94e;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.hsi-information {
+    width: 230px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hsi-information label,
+.station-controls label {
+    color: #98a5ad;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.hsi-information input {
+    width: 100%;
+}
+
+.station-controls > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 180px;
+}
+
+.station-controls {
+    margin-bottom: 18px;
+}
+
+.station-controls input,
+.station-controls select {
+    width: 100%;
+}
+
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px;
+    color: #9ba6ad;
+    font-size: 11px;
+}
+
+.footer strong {
+    color: #e6e9eb;
+    font-family: monospace;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 10px;
+    }
+
+    .panel {
+        padding: 13px;
+    }
+
+    .topbar {
+        padding: 15px;
+    }
+
+    .hsi-information {
+        width: 100%;
+    }
+}
