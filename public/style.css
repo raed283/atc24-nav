@@ -403,6 +403,20 @@ button:hover {
     font-family: monospace;
 }
 
+.to-from-background {
+    fill: #202930;
+    stroke: #89959d;
+    stroke-width: 1.5;
+}
+
+.to-from-flag {
+    fill: #65e99b;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    text-anchor: middle;
+}
+
 @media (max-width: 600px) {
     main {
         padding: 10px;

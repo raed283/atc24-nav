@@ -44,7 +44,6 @@
         <h2>PRIMARY FLIGHT INSTRUMENTS</h2>
 
         <div class="instrument-grid">
-
             <article class="instrument">
                 <h3>HEADING INDICATOR</h3>
                 <svg viewBox="0 0 220 220">
@@ -55,49 +54,6 @@
                 </svg>
                 <div class="digital-value" id="headingValue">000°</div>
             </article>
-
-            <article class="instrument">
-                <h3>AIRSPEED INDICATOR</h3>
-                <svg viewBox="0 0 220 220">
-                    <circle class="gauge-face" cx="110" cy="110" r="100"/>
-                    <g id="airspeedTicks"></g>
-                    <text x="110" y="78" class="gauge-unit">KNOTS</text>
-                    <path id="airspeedNeedle" d="M110 110 L110 35" class="gauge-needle"/>
-                    <circle cx="110" cy="110" r="7" class="gauge-hub"/>
-                </svg>
-                <div class="digital-value" id="airspeedValue">---</div>
-            </article>
-
-            <article class="instrument">
-                <h3>ALTIMETER</h3>
-                <svg viewBox="0 0 220 220">
-                    <circle class="gauge-face" cx="110" cy="110" r="100"/>
-                    <g id="altimeterTicks"></g>
-                    <text x="110" y="77" class="gauge-unit">FEET</text>
-                    <path id="altimeterNeedle" d="M110 110 L110 36" class="gauge-needle"/>
-                    <circle cx="110" cy="110" r="7" class="gauge-hub"/>
-                </svg>
-                <div class="digital-value" id="altitudeValue">---</div>
-                <div class="setting-row">
-                    <label for="qnhInput">QNH</label>
-                    <input id="qnhInput" type="number"
-                           min="800" max="1100" step="0.1"
-                           value="1013.2">
-                    <span>hPa</span>
-                </div>
-            </article>
-
-            <article class="instrument">
-                <h3>VERTICAL SPEED</h3>
-                <svg viewBox="0 0 220 220">
-                    <circle class="gauge-face" cx="110" cy="110" r="100"/>
-                    <g id="vsTicks"></g>
-                    <text x="110" y="78" class="gauge-unit">FPM</text>
-                    <path id="vsNeedle" d="M110 110 L110 37" class="gauge-needle"/>
-                    <circle cx="110" cy="110" r="7" class="gauge-hub"/>
-                </svg>
-                <div class="digital-value" id="vsValue">0</div>
-            </article>
         </div>
     </section>
 
@@ -105,30 +61,40 @@
         <h2>RADIO NAVIGATION</h2>
 
         <div class="instrument-grid">
-
             <article class="instrument">
                 <h3>VOR CDI</h3>
                 <svg viewBox="0 0 220 220">
                     <circle class="gauge-face" cx="110" cy="110" r="100"/>
                     <g id="cdiTicks"></g>
+
                     <path d="M110 25 L110 195" class="cdi-center"/>
                     <path id="cdiNeedle" d="M110 38 L110 182" class="cdi-needle"/>
+
                     <circle cx="110" cy="110" r="7" class="gauge-hub"/>
+
                     <text x="110" y="17" class="gauge-label">N</text>
                     <text x="110" y="211" class="gauge-label">S</text>
+
+                    <rect x="77" y="75" width="66" height="23"
+                          rx="4" class="to-from-background"/>
+                    <text id="toFromFlag" x="110" y="91"
+                          class="to-from-flag">OFF</text>
                 </svg>
 
                 <div class="digital-value" id="toFrom">OFF</div>
+
                 <div class="setting-row">
                     <label for="obsInput">OBS</label>
                     <input id="obsInput" type="number"
                            min="0" max="359" value="0">
                     <span>°</span>
                 </div>
+
                 <div class="instrument-readout">
                     <span>STATION</span>
                     <strong id="vorIdent">---</strong>
                 </div>
+
                 <div class="instrument-readout">
                     <span>RADIAL</span>
                     <strong id="vorRadial">---</strong>
@@ -177,7 +143,6 @@
                     <strong id="rmiIdent">---</strong>
                 </div>
             </article>
-
         </div>
     </section>
 

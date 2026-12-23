@@ -1,8 +1,6 @@
 const $ = id => document.getElementById(id);
 
 const STUDS_PER_NM = 3307.14286;
-const FEET_PER_STUD = 1.8372;
-const GAME_KNOT_CONVERSION = 0.592172785;
 
 const FLIGHTS_URL = "https://web-socket-nm20.onrender.com/flights";
 const POLL_INTERVAL = 1100;
@@ -14,10 +12,6 @@ let vorStation = null;
 let dmeStation = null;
 let obs = 0;
 let hsiObs = 0;
-
-let previousAltitude = null;
-let previousAltitudeTime = null;
-let verticalSpeed = 0;
 
 let previousDmeDistance = null;
 let previousDmeTime = null;
