@@ -422,13 +422,6 @@ async function fetchAircraft() {
 
         aircraft = extractAircraft(payload);
 
-        if (
-            selectedAircraft &&
-            !aircraft[selectedAircraft]
-        ) {
-            selectedAircraft = null;
-        }
-
         $("connectionStatus").textContent = "CONNECTED";
         $("connectionStatus").className = "status connected";
 
