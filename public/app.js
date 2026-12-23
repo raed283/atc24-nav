@@ -140,9 +140,6 @@ function initializeInstruments() {
     createCompass("rmiCompass", 110, 110, 88, 67);
     createCompass("hsiCard", 150, 150, 125, 94);
 
-    createTicks("airspeedTicks", 110, 110, 91, 20, 2);
-    createTicks("altimeterTicks", 110, 110, 91, 36, 3);
-    createTicks("vsTicks", 110, 110, 91, 20, 2);
     createTicks("cdiTicks", 110, 110, 85, 11);
 
     $("obsInput").addEventListener("input", event => {
@@ -162,8 +159,6 @@ function initializeInstruments() {
         hsiObs = normalizeAngle(value);
         updateNavigation();
     });
-
-    $("qnhInput").addEventListener("input", updateFlightInstruments);
 
     $("tuneVor").addEventListener("click", tuneVor);
 
@@ -317,10 +312,6 @@ function selectAircraftFromInput() {
     $("aircraftSearch").style.borderColor = "";
 
     selectedAircraft = callsign;
-
-    previousAltitude = null;
-    previousAltitudeTime = null;
-    verticalSpeed = 0;
 
     resetDme();
 
@@ -483,16 +474,12 @@ function updateFlightInstruments() {
     if (!selectedAircraft || !aircraft[selectedAircraft]) return;
 
     const data = aircraft[selectedAircraft];
-
     const heading = Number(data.heading);
-    const altitude = Number(data.altitude);
-    const speed = Number(data.speed);
 
     if (!Number.isFinite(heading)) return;
 
     const hdg = normalizeAngle(heading);
 
-    // HEADING INDICATOR
     $("headingCard").setAttribute(
         "transform",
         `rotate(${-hdg} 110 110)`
@@ -500,74 +487,6 @@ function updateFlightInstruments() {
 
     $("headingValue").textContent =
         `${String(Math.round(hdg)).padStart(3, "0")}°`;
-
-    // AIRSPEED
-    if (Number.isFinite(speed)) {
-        const knots = speed * GAME_KNOT_CONVERSION;
-
-        $("airspeedValue").textContent =
-            `${Math.round(knots)} kt`;
-
-        const angle = Math.max(0, Math.min(200, knots)) * 1.35 - 135;
-
-        $("airspeedNeedle").setAttribute(
-            "transform",
-            `rotate(${angle} 110 110)`
-        );
-    }
-
-    // ALTIMETER
-    if (Number.isFinite(altitude)) {
-        const qnhInput = Number($("qnhInput").value);
-        const qnh = Number.isFinite(qnhInput)
-            ? qnhInput
-            : 1013.2;
-
-        const indicatedAltitude =
-            altitude + (qnh - 1013.25) * 27;
-
-        $("altitudeValue").textContent =
-            `${Math.round(indicatedAltitude).toLocaleString()} ft`;
-
-        $("altimeterNeedle").setAttribute(
-            "transform",
-            `rotate(${normalizeAngle(indicatedAltitude / 1000 * 360)} 110 110)`
-        );
-
-        // VERTICAL SPEED
-        const now = Date.now();
-
-        if (previousAltitude !== null && previousAltitudeTime !== null) {
-            const elapsed = (now - previousAltitudeTime) / 1000;
-
-            if (elapsed > 0.25 && elapsed < 10) {
-                const calculated =
-                    ((altitude - previousAltitude) / elapsed) * 60;
-
-                verticalSpeed =
-                    verticalSpeed * 0.65 + calculated * 0.35;
-            }
-        }
-
-        previousAltitude = altitude;
-        previousAltitudeTime = now;
-
-        verticalSpeed = Math.max(
-            -6000,
-            Math.min(6000, verticalSpeed)
-        );
-
-        $("vsValue").textContent =
-            `${Math.round(verticalSpeed).toLocaleString()} fpm`;
-
-        const vsAngle =
-            Math.max(-2000, Math.min(2000, verticalSpeed)) * 0.09;
-
-        $("vsNeedle").setAttribute(
-            "transform",
-            `rotate(${vsAngle} 110 110)`
-        );
-    }
 }
 
 function updateNavigation() {
@@ -580,44 +499,49 @@ function updateNavigation() {
     const heading = normalizeAngle(Number(data.heading) || 0);
 
     // VOR CDI
-    if (vorStation) {
-        const dx = data.position.x - vorStation.x;
-        const dy = data.position.y - vorStation.y;
+if (vorStation) {
+    const dx = data.position.x - vorStation.x;
+    const dy = data.position.y - vorStation.y;
 
-        const radial = normalizeAngle(
-            Math.atan2(dx, -dy) * 180 / Math.PI
-        );
+    const radial = normalizeAngle(
+        Math.atan2(dx, -dy) * 180 / Math.PI
+    );
 
-        const rawDifference = signedAngle(radial - obs);
+    const rawDifference = signedAngle(radial - obs);
 
-        const indication =
-            Math.abs(rawDifference) < 90 ? "FROM" : "TO";
+    const indication =
+        Math.abs(rawDifference) < 90 ? "FROM" : "TO";
 
-        let difference = rawDifference;
+    let difference = rawDifference;
 
-        if (difference > 90) difference -= 180;
-        if (difference < -90) difference += 180;
+    if (difference > 90) difference -= 180;
+    if (difference < -90) difference += 180;
 
-        const deviation = Math.max(
-            -70,
-            Math.min(70, -difference * 7)
-        );
+    const deviation = Math.max(
+        -70,
+        Math.min(70, -difference * 7)
+    );
 
-        $("cdiNeedle").setAttribute(
-            "transform",
-            `translate(${deviation} 0)`
-        );
+    $("cdiNeedle").setAttribute(
+        "transform",
+        `translate(${deviation} 0)`
+    );
 
-        $("toFrom").textContent = indication;
-        $("vorIdent").textContent = vorStation.ident;
-        $("vorRadial").textContent =
-            `${String(Math.round(radial)).padStart(3, "0")}°`;
-    } else {
-        $("toFrom").textContent = "OFF";
-        $("vorIdent").textContent = "---";
-        $("vorRadial").textContent = "---";
-        $("cdiNeedle").setAttribute("transform", "translate(0 0)");
-    }
+    $("toFrom").textContent = indication;
+    $("toFromFlag").textContent = indication;
+
+    $("vorIdent").textContent = vorStation.ident;
+    $("vorRadial").textContent =
+        `${String(Math.round(radial)).padStart(3, "0")}°`;
+} else {
+    $("toFrom").textContent = "OFF";
+    $("toFromFlag").textContent = "OFF";
+
+    $("vorIdent").textContent = "---";
+    $("vorRadial").textContent = "---";
+
+    $("cdiNeedle").setAttribute("transform", "translate(0 0)");
+}
 
     // RMI
     if (vorStation) {
