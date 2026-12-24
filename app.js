@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "1.0.1";
 
 document.getElementById("appVersion").textContent =
     `v${APP_VERSION}`;
