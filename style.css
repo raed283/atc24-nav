@@ -19,6 +19,18 @@ body {
     align-items: center;
 }
 
+.app-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#appVersion {
+    font-size: 11px;
+    color: #89959d;
+    opacity: 0.8;
+}
+
 .topbar h1 {
     margin: 0;
     font-size: 24px;

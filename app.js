@@ -1,5 +1,10 @@
 const $ = id => document.getElementById(id);
 
+const APP_VERSION = "1.0.0";
+
+document.getElementById("appVersion").textContent =
+    `v${APP_VERSION}`;
+
 const STUDS_PER_NM = 3307.14286;
 const FEET_PER_STUD = 1.8372;
 const GAME_KNOT_CONVERSION = 0.592172785;
