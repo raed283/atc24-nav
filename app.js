@@ -655,7 +655,7 @@ function updateDme() {
     const dx = data.position.x - dmeStation.x;
     const dy = data.position.y - dmeStation.y;
 
-    const horizontalDistance = Math.sqrt(dx * dx + dy * dy);
+    const horizontalDistance = Math.sqrt((dx * dx + dy * dy) * 3);
 
     const altitudeFeet = Number(data.altitude) || 0;
     const altitudeStuds = altitudeFeet / FEET_PER_STUD;
